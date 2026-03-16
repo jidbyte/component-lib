@@ -1,0 +1,52 @@
+@import 'tailwindcss';
+@plugin 'daisyui';
+
+@custom-variant dark (&:where([data-theme=dark] *));
+
+@theme inline {
+	--color-surface: var(--surface);
+	--color-ink: var(--ink);
+	--color-neutral: var(--neutral);
+	--color-tone: var(--tone);
+	--color-muted: var(--muted);
+
+	--color-primary: var(--primary);
+	--color-secondary: var(--secondary);
+	--color-focus: var(--focus);
+	--color-accent: var(--accent);
+	--color-active: var(--active);
+}
+
+:root {
+	--surface: #fbfbfb;
+	--ink: #182331;
+	--neutral: #7d8693;
+	--tone: rgb(113, 123, 136);
+	--muted: #eceef3;
+
+	--primary: #0c7cb0;
+	--secondary: #91dffb;
+	--focus: #b836cf;
+	--accent: #eeb5f9;
+	--active: #0edb30;
+}
+
+[data-theme='dark'] {
+	--surface: #182331;
+	--ink: #f5f5f5;
+	--neutral: #7d8693;
+	--tone: #bbc5d0;
+	--muted: #212f41;
+
+	--primary: #91dffb;
+	--secondary: #0c7cb0;
+	--focus: #eeb5f9;
+	--accent: #b836cf;
+	--active: #0edb30;
+}
+
+@layer base {
+	body {
+		@apply bg-surface text-ink;
+	}
+}
